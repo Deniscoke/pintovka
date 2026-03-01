@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <title>Restaurace &amp; Penzion Pintovka – domácí kuchyně a ubytování</title>
+  <meta name="description" content="Restaurace a penzion inspirovaný Pintovkou – poctivá česká kuchyně, denní menu, ubytování a prostor pro svatby i firemní akce." />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.6.1/gsap.min.js"></script>
+  <script defer src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/16327/DrawSVGPlugin3.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.6.1/ScrollTrigger.min.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <div id="page">
+    <a class="skip-link" href="#daily-menu">Přeskočit na obsah</a>
+
+    <svg
+      id="stroke-svg"
+      preserveAspectRatio="xMidYMid slice"
+      fill-rule="evenodd"
+      stroke-miterlimit="1.5"
+      clip-rule="evenodd"
+      viewBox="0 0 2132 5344"
+      aria-hidden="true"
+    >
+      <defs>
+        <mask id="stroke-mask">
+          <path
+            id="mask-stroke"
+            fill="none"
+            stroke="white"
+            stroke-width="5"
+            d="M324.813-52.135C204.651 65.523 458.362 173.469 601.765 189.285c169.887 18.737 410.22-29.224 520.966-82.617 100.731-48.564 154.809-138.521 101.624-165.772-55.127-28.247-560.763 155.569-415.777 300.554 49.997 49.998 502.244 145.465 784.213 38.725 155.512-58.87 188.43-160.067 172.708-189.71-27.518-51.882-247.239 28.961-305.985 65.473-276.859 172.073-515.191 899.522-201.638 1338.54 206.052 288.502 827.828 487.908 785.773 164.706-17.293-132.902-272.903-149.223-367.935-88.64-113.522 72.37-335.863 193.745-231.163 504.727 88.882 264 678.637 273.92 544.444 558.087-147.028 311.346-586.597 149.888-757.298 124.559-379.379-56.295-803.402-136.829-955.247 297.618-59.843 171.216-44.961 489.493 70.837 631.153 162.443 198.723 459.583-129.982 369.648-294.59-96.415-176.467-322.65 22.711-396.282 105.313-97.708 109.612-166.931 399.956-39.123 502.579 267.219 214.564 622.086-28.76 831.909 21.963 561.219 135.67 235.391 679.206 457.463 917.719 221.323 237.708 654.322-95.359 407.084-266.334-358.912-248.2-527.841 403.197-687.761 495.191-241.38 138.854-374.262-119.763-602.689-142.606-73.378-7.337-157.751-.818-224.685 31.794-15.142 7.378-52.177 37.97-69.586 37.97"
+          />
+        </mask>
+      </defs>
+      <path
+        id="stroke"
+        stroke="grey"
+        mask="url(#stroke-mask)"
+        stroke-dasharray="20"
+        stroke-dashoffset="var(--dashOffset)"
+        fill="none"
+        stroke-width="5"
+        d="M324.813-52.135C204.651 65.523 458.362 173.469 601.765 189.285c169.887 18.737 410.22-29.224 520.966-82.617 100.731-48.564 154.809-138.521 101.624-165.772-55.127-28.247-560.763 155.569-415.777 300.554 49.997 49.998 502.244 145.465 784.213 38.725 155.512-58.87 188.43-160.067 172.708-189.71-27.518-51.882-247.239 28.961-305.985 65.473-276.859 172.073-515.191 899.522-201.638 1338.54 206.052 288.502 827.828 487.908 785.773 164.706-17.293-132.902-272.903-149.223-367.935-88.64-113.522 72.37-335.863 193.745-231.163 504.727 88.882 264 678.637 273.92 544.444 558.087-147.028 311.346-586.597 149.888-757.298 124.559-379.379-56.295-803.402-136.829-955.247 297.618-59.843 171.216-44.961 489.493 70.837 631.153 162.443 198.723 459.583-129.982 369.648-294.59-96.415-176.467-322.65 22.711-396.282 105.313-97.708 109.612-166.931 399.956-39.123 502.579 267.219 214.564 622.086-28.76 831.909 21.963 561.219 135.67 235.391 679.206 457.463 917.719 221.323 237.708 654.322-95.359 407.084-266.334-358.912-248.2-527.841 403.197-687.761 495.191-241.38 138.854-374.262-119.763-602.689-142.606-73.378-7.337-157.751-.818-224.685 31.794-15.142 7.378-52.177 37.97-69.586 37.97"
+      />
+    </svg>
+
+    <header class="site-header" id="site-header" data-nav-open="false">
+      <div class="topbar">
+        <a class="brand" href="#page" aria-label="Pintovka – domů">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">Pintovka</span>
+        </a>
+
+        <button
+          class="nav-toggle button button--ghost"
+          id="nav-toggle"
+          type="button"
+          aria-controls="site-nav"
+          aria-expanded="false"
+        >
+          Menu
+        </button>
+
+        <nav class="nav" id="site-nav" aria-label="Hlavní navigace">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="#daily-menu">Denní menu</a></li>
+            <li><a class="nav-link" href="#menu">Jídelní lístek</a></li>
+            <li><a class="nav-link" href="#accommodation">Ubytování</a></li>
+            <li><a class="nav-link" href="#services">Nabízíme</a></li>
+            <li><a class="nav-link" href="#gallery">Galerie</a></li>
+            <li><a class="nav-link" href="#about">O nás</a></li>
+            <li><a class="nav-link" href="#contact">Kontakt</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <h1 class="page-title">
+        <div class="revealer">
+          <div class="revealer-inner">Restaurace &amp; Penzion</div>
+        </div>
+        <div class="page-title-secondary revealer">
+          <div class="revealer-inner">Pintovka</div>
+        </div>
+      </h1>
+      <p class="hero-claim revealer">
+        <span class="revealer-inner">
+          Domácí česká kuchyně, poctivé pivo a klidné ubytování kousek od města, obklopené lesy a řekou.
+        </span>
+      </p>
+      <div class="hero-ctas">
+        <a href="#daily-menu" class="button">Denní menu</a>
+        <a href="#contact" class="button button--ghost">Rezervovat stůl nebo pokoj</a>
+      </div>
+    </header>
+
+    <img
+      src="pintovka-hero.jpg"
+      alt="Pohled na budovu restaurace a penzionu Pintovka uprostřed zeleně"
+      class="banner revealer-img"
+      loading="lazy"
+    />
+
+    <main>
+      <section id="daily-menu" class="section">
+        <div class="section-header">
+          <h2 class="section-title revealer">
+            <span class="revealer-inner">Denní menu</span>
+          </h2>
+          <p class="section-subtitle">Podáváme ve všední dny 11:00–14:30</p>
+        </div>
+        <div class="section-card">
+          <ul class="daily-menu-list">
+            <li class="daily-menu-item">
+              <div>
+                <div class="daily-menu-name">Polévka dne</div>
+                <p class="daily-menu-desc">Sezonní domácí polévka z čerstvých surovin.</p>
+                <div class="tag-list">
+                  <span class="tag tag--allergen">A: 1, 7, 9</span>
+                </div>
+              </div>
+              <div class="daily-menu-meta">49 Kč</div>
+            </li>
+            <li class="daily-menu-item">
+              <div>
+                <div class="daily-menu-name">Pečené kuřecí stehno na bylinkách</div>
+                <p class="daily-menu-desc">Máslové brambory, sezónní listový salát.</p>
+                <div class="tag-list">
+                  <span class="tag tag--allergen">A: 7</span>
+                </div>
+              </div>
+              <div class="daily-menu-meta">149 Kč</div>
+            </li>
+            <li class="daily-menu-item">
+              <div>
+                <div class="daily-menu-name">Hovězí líčka na červeném víně</div>
+                <p class="daily-menu-desc">Krémová bramborová kaše, kořenová zelenina, perník.</p>
+                <div class="tag-list">
+                  <span class="tag tag--allergen">A: 1, 3, 7, 9</span>
+                </div>
+              </div>
+              <div class="daily-menu-meta">189 Kč</div>
+            </li>
+            <li class="daily-menu-item">
+              <div>
+                <div class="daily-menu-name">Domácí koláč s ovocem</div>
+                <p class="daily-menu-desc">Podáváme s vanilkovou šlehačkou.</p>
+                <div class="tag-list">
+                  <span class="tag tag--allergen">A: 1, 3, 7</span>
+                </div>
+              </div>
+              <div class="daily-menu-meta">69 Kč</div>
+            </li>
+          </ul>
+          <p class="meta-note">
+            Nabídka je orientační – aktuální denní menu najdete u vstupu do restaurace nebo na našem Facebooku.
+          </p>
+        </div>
+      </section>
+
+      <section id="menu" class="section">
+        <div class="section-header">
+          <h2 class="section-title revealer">
+            <span class="revealer-inner">Stálý jídelní lístek</span>
+          </h2>
+          <p class="section-subtitle">Poctivá kuchyně po celý den</p>
+        </div>
+        <div class="section-card">
+          <div class="menu-grid">
+            <div>
+              <h3 class="menu-category-title">Předkrmy</h3>
+              <ul class="menu-items">
+                <li class="menu-item">
+                  <div class="menu-item-name">Domácí paštika z kachních jater</div>
+                  <div class="menu-item-price">189 Kč</div>
+                  <p class="menu-item-desc">Brusinkové chutney, opečená bagetka.</p>
+                </li>
+                <li class="menu-item">
+                  <div class="menu-item-name">Tatarský biftek z hovězí svíčkové</div>
+                  <div class="menu-item-price">259 Kč</div>
+                  <p class="menu-item-desc">Topinky z kváskového chleba, česnek.</p>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="menu-category-title">Polévky</h3>
+              <ul class="menu-items">
+                <li class="menu-item">
+                  <div class="menu-item-name">Silný hovězí vývar</div>
+                  <div class="menu-item-price">89 Kč</div>
+                  <p class="menu-item-desc">Domácí nudle, zelenina, maso.</p>
+                </li>
+                <li class="menu-item">
+                  <div class="menu-item-name">Krém z pečené dýně</div>
+                  <div class="menu-item-price">95 Kč</div>
+                  <p class="menu-item-desc">Dýňová semínka, smetana, bylinky.</p>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="menu-category-title">Z grilu</h3>
+              <ul class="menu-items">
+                <li class="menu-item">
+                  <div class="menu-item-name">Vepřová krkovice na grilu</div>
+                  <div class="menu-item-price">249 Kč</div>
+                  <p class="menu-item-desc">Hořčičný dip, chléb, nakládaná zelenina.</p>
+                </li>
+                <li class="menu-item">
+                  <div class="menu-item-name">Kuřecí steak s bylinkovým máslem</div>
+                  <div class="menu-item-price">239 Kč</div>
+                  <p class="menu-item-desc">Zeleninový salát, domácí dresink.</p>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="menu-category-title">Bez masa</h3>
+              <ul class="menu-items">
+                <li class="menu-item">
+                  <div class="menu-item-name">Smažený sýr (eidam)</div>
+                  <div class="menu-item-price">189 Kč</div>
+                  <p class="menu-item-desc">Hranolky, domácí tatarka.</p>
+                </li>
+                <li class="menu-item">
+                  <div class="menu-item-name">Bramborové noky s houbami</div>
+                  <div class="menu-item-price">219 Kč</div>
+                  <p class="menu-item-desc">Parmazán, bylinky, smetana.</p>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="menu-category-title">Hlavní jídla</h3>
+              <ul class="menu-items">
+                <li class="menu-item">
+                  <div class="menu-item-name">Vepřová pečeně na kmíně</div>
+                  <div class="menu-item-price">229 Kč</div>
+                  <p class="menu-item-desc">Zelí, variace knedlíků.</p>
+                </li>
+                <li class="menu-item">
+                  <div class="menu-item-name">Svíčková na smetaně</div>
+                  <div class="menu-item-price">259 Kč</div>
+                  <p class="menu-item-desc">Houskový knedlík, brusinky, citron.</p>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="menu-category-title">Dezerty</h3>
+              <ul class="menu-items">
+                <li class="menu-item">
+                  <div class="menu-item-name">Domácí štrúdl</div>
+                  <div class="menu-item-price">89 Kč</div>
+                  <p class="menu-item-desc">Jablka, rozinky, vlašské ořechy, šlehačka.</p>
+                </li>
+                <li class="menu-item">
+                  <div class="menu-item-name">Čokoládový fondant</div>
+                  <div class="menu-item-price">119 Kč</div>
+                  <p class="menu-item-desc">Vanilková zmrzlina, malinová omáčka.</p>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="menu-category-title">Přílohy</h3>
+              <ul class="menu-items">
+                <li class="menu-item">
+                  <div class="menu-item-name">Hranolky / pečené brambory</div>
+                  <div class="menu-item-price">59 Kč</div>
+                  <p class="menu-item-desc">Možnost dipu: česnek / bylinky.</p>
+                </li>
+                <li class="menu-item">
+                  <div class="menu-item-name">Variace knedlíků</div>
+                  <div class="menu-item-price">49 Kč</div>
+                  <p class="menu-item-desc">Houskový + bramborový.</p>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="menu-category-title">Pro děti</h3>
+              <ul class="menu-items">
+                <li class="menu-item">
+                  <div class="menu-item-name">Kuřecí řízek</div>
+                  <div class="menu-item-price">149 Kč</div>
+                  <p class="menu-item-desc">Bramborová kaše / hranolky.</p>
+                </li>
+                <li class="menu-item">
+                  <div class="menu-item-name">Palačinky s marmeládou</div>
+                  <div class="menu-item-price">119 Kč</div>
+                  <p class="menu-item-desc">Ovoce, šlehačka.</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="accommodation" class="section">
+        <div class="section-header">
+          <h2 class="section-title revealer">
+            <span class="revealer-inner">Ubytování</span>
+          </h2>
+          <p class="section-subtitle">Penzion přímo nad restaurací</p>
+        </div>
+        <div class="section-card two-column">
+          <div>
+            <p>
+              Pohodlné pokoje inspirované jihočeským venkovem, jen pár kroků od restaurace. Ideální pro
+              víkendový pobyt, rodinnou dovolenou nebo služební cestu v klidném prostředí.
+            </p>
+            <p>
+              Snídaně připravujeme z lokálních surovin, večeři si můžete vychutnat v restauraci nebo na
+              venkovní terase s výhledem do zeleně.
+            </p>
+            <p class="note">
+              Check‑in od 14:00, check‑out do 10:00. U vybraných pobytů nabízíme zvýhodněné balíčky
+              (polopenze, víkend pro dva atd.).
+            </p>
+            <div class="hero-ctas">
+              <a href="#contact" class="button">Poptat ubytování</a>
+            </div>
+          </div>
+          <div>
+            <h3 class="menu-category-title">Vybavení pokojů</h3>
+            <ul class="amenities-list">
+              <li>Komfortní postele s kvalitní matrací</li>
+              <li>Vlastní koupelna se sprchou nebo vanou</li>
+              <li>Wi‑Fi připojení v celém objektu</li>
+              <li>Parkování zdarma přímo u penzionu</li>
+              <li>Možnost přistýlky a dětské postýlky</li>
+              <li>Úschovna kol a sportovního vybavení</li>
+            </ul>
+            <p class="note">
+              Ceny ubytování jsou orientační – aktuální ceník a volné termíny vám rádi sdělíme e‑mailem
+              nebo telefonicky.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="section">
+        <div class="section-header">
+          <h2 class="section-title revealer">
+            <span class="revealer-inner">Nabízíme</span>
+          </h2>
+          <p class="section-subtitle">Více než jen restaurace</p>
+        </div>
+        <div class="section-card services-grid">
+          <article class="service-card">
+            <h3 class="service-title">Svatby &amp; oslavy</h3>
+            <p class="service-text">
+              Zajistíme kompletní servis pro svatební hostiny, rodinné oslavy i jubilea – od menu přes
+              výzdobu až po ubytování hostů.
+            </p>
+          </article>
+          <article class="service-card">
+            <h3 class="service-title">Firemní akce</h3>
+            <p class="service-text">
+              Firemní večeře, teambuilding nebo školení v klidném prostředí s možností projekce a
+              občerstvení na míru.
+            </p>
+          </article>
+          <article class="service-card">
+            <h3 class="service-title">Zahrádka &amp; gril</h3>
+            <p class="service-text">
+              V letních měsících otevíráme zahrádku se samostatným grilem a venkovním výčepem pod
+              vzrostlými stromy.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="gallery" class="section">
+        <h2 class="title revealer">
+          <div class="revealer-inner">Galerie</div>
+        </h2>
+        <div class="grid">
+          <figure>
+            <figcaption class="revealer">
+              <div class="revealer-inner">Restaurace s atmosférou staré hospody</div>
+            </figcaption>
+            <div class="revealer">
+              <img
+                class="revealer-img"
+                src="https://images.pexels.com/photos/6267/menu-restaurant-vintage-table.jpg?auto=compress&cs=tinysrgb&w=400"
+                alt="Pohled na prostřené stoly v restauraci"
+                loading="lazy"
+              />
+            </div>
+          </figure>
+          <figure>
+            <figcaption class="revealer">
+              <div class="revealer-inner">Poctivá česká kuchyně</div>
+            </figcaption>
+            <div class="revealer">
+              <img
+                class="revealer-img"
+                src="https://images.pexels.com/photos/6287520/pexels-photo-6287520.jpeg?auto=compress&cs=tinysrgb&w=400"
+                alt="Detail podávaného jídla"
+                loading="lazy"
+              />
+            </div>
+          </figure>
+          <figure>
+            <figcaption class="revealer">
+              <div class="revealer-inner">Útulné pokoje nad restaurací</div>
+            </figcaption>
+            <div class="revealer">
+              <img
+                class="revealer-img"
+                src="https://images.pexels.com/photos/3731474/pexels-photo-3731474.jpeg?auto=compress&cs=tinysrgb&w=400"
+                alt="Pokoj penzionu s manželskou postelí"
+                loading="lazy"
+              />
+            </div>
+          </figure>
+          <figure>
+            <figcaption class="revealer">
+              <div class="revealer-inner">Letní zahrádka ve stínu stromů</div>
+            </figcaption>
+            <div class="revealer">
+              <img
+                class="revealer-img"
+                src="https://images.pexels.com/photos/1395967/pexels-photo-1395967.jpeg?auto=compress&cs=tinysrgb&w=400"
+                alt="Zahrádka restaurace se stoly"
+                loading="lazy"
+              />
+            </div>
+          </figure>
+          <span class="spacer1"></span>
+          <span class="spacer2"></span>
+          <span class="spacer3"></span>
+          <span class="spacer4"></span>
+        </div>
+      </section>
+
+      <section id="about" class="section">
+        <div class="section-header">
+          <h2 class="section-title revealer">
+            <span class="revealer-inner">O nás</span>
+          </h2>
+          <p class="section-subtitle">Příběh inspirovaný Pintovkou</p>
+        </div>
+        <div class="section-card text-columns">
+          <div>
+            <p>
+              Na okraji města, kde začíná les a končí ruch ulic, stojí hospoda, která navazuje na tradici
+              jihočeských hostinců. Místo, kde se scházeli vodáci, místní štamgasti i rodiny na nedělní
+              oběd – právě z této atmosféry čerpá náš podnik inspiraci.
+            </p>
+            <p>
+              Kuchyně staví na jednoduchosti a kvalitě surovin, čepujeme pečlivě ošetřené pivo a v létě
+              otevíráme zahrádku s výhledem do zeleně. K tomu několik pokojů v podkroví pro všechny, kdo
+              si chtějí pobyt prodloužit.
+            </p>
+          </div>
+          <div class="highlight-block">
+            <strong>Co je pro nás důležité:</strong>
+            <ul>
+              <li>poctivě vařit z lokálních surovin,</li>
+              <li>chovat se k hostům tak, aby se vraceli,</li>
+              <li>udržovat místo, kde je příjemně u stolu i na pokoji.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <div class="section-header">
+          <h2 class="section-title revealer">
+            <span class="revealer-inner">Kontakt</span>
+          </h2>
+          <p class="section-subtitle">Rezervace, dotazy, spolupráce</p>
+        </div>
+        <div class="contact-layout">
+          <div class="section-card">
+            <ul class="contact-info-list">
+              <li>
+                <span class="contact-label">Adresa</span>
+                <span class="contact-value">Ulice 123, 370 01 Město (placeholder)</span>
+              </li>
+              <li>
+                <span class="contact-label">Telefon</span>
+                <span class="contact-value">+420 123 456 789 (placeholder)</span>
+              </li>
+              <li>
+                <span class="contact-label">E‑mail</span>
+                <span class="contact-value">info@pintovka-priklad.cz (placeholder)</span>
+              </li>
+            </ul>
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-field">
+                <label for="name">Jméno</label>
+                <input id="name" name="name" type="text" autocomplete="name" />
+                <p class="field-error" data-error-for="name"></p>
+              </div>
+              <div class="form-field">
+                <label for="email">E‑mail</label>
+                <input id="email" name="email" type="email" autocomplete="email" />
+                <p class="field-error" data-error-for="email"></p>
+              </div>
+              <div class="form-field">
+                <label for="message">Zpráva</label>
+                <textarea id="message" name="message" rows="4"></textarea>
+                <p class="field-error" data-error-for="message"></p>
+              </div>
+              <button type="submit" class="button">Odeslat zprávu</button>
+              <p id="form-message" class="form-message" aria-live="polite"></p>
+            </form>
+          </div>
+          <div class="map-card">
+            <div class="map-placeholder" id="map-placeholder">
+              <div class="map-placeholder-inner">
+                MAPA PODNIKU
+                <p>Kliknutím načtete mapu z Google Maps.</p>
+              </div>
+            </div>
+            <div
+              class="map-wrapper"
+              id="map-wrapper"
+          data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2652.701898664412!2d14.648595715651557!3d49.40493097934605!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x470c0fbef0c0a8c5%3A0x7dcf1d3d37cf4daa!2sPenzion%20a%20restaurace%20Pintovka!5e0!3m2!1scs!2scz!4v1709318400000"
+            ></div>
+            <p class="map-note">
+              Mapa se kvůli ochraně soukromí načítá až po vašem kliknutí. Adresu i trasu můžete následně
+              upravit přímo v Google Maps.
+            </p>
+            <button type="button" class="button button--ghost" id="load-map-button">
+              Zobrazit mapu
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
+
